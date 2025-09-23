@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>N. Gamadia & Co. — Chartered Accountants</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cream: #F5F5F0;
+      --white: #FFFFFF;
+      --black: #1A1A1A;
+      --dark-blue: #1a3a5f;
+      --gold: #C0A86E;
+      --light-gray: #EAEAEA;
+      --medium-gray: #888888;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--black);
+      background-color: var(--white);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Topbar */
+    .topbar {
+      background-color: var(--black);
+      color: var(--cream);
+      padding: 8px 0;
+      font-size: 14px;
+    }
+
+    .topbar .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .topbar-contact a {
+      color: var(--cream);
+      text-decoration: none;
+      margin-right: 20px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .topbar-contact a i {
+      margin-right: 5px;
+      color: var(--gold);
+    }
+
+    .topbar-social a {
+      color: var(--cream);
+      text-decoration: none;
+      margin-left: 15px;
+      transition: color 0.3s;
+    }
+
+    .topbar-social a:hover {
+      color: var(--gold);
+    }
+
+    /* Header */
+    header {
+      background-color: var(--cream);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .header-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 0;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      text-decoration: none;
+    }
+
+    .brand-logo {
+      width: 50px;
+      height: 50px;
+      background-color: var(--black);
+      color: var(--cream);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-weight: bold;
+      font-size: 20px;
+      margin-right: 12px;
+      border-radius: 4px;
+    }
+
+    .brand-name {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      color: var(--black);
+      font-size: 20px;
+      line-height: 1.2;
+    }
+
+    .brand-tagline {
+      font-size: 11px;
+      letter-spacing: 1px;
+      color: var(--medium-gray);
+      text-transform: uppercase;
+    }
+
+    .nav {
+      display: flex;
+      list-style: none;
+      align-items: center;
+    }
+
+    .nav li {
+      position: relative;
+    }
+
+    .nav a {
+      text-decoration: none;
+      color: var(--black);
+      padding: 10px 15px;
+      display: block;
+      font-weight: 500;
+      transition: all 0.3s;
+    }
+
+    .nav a:hover {
+      color: var(--dark-blue);
+    }
+
+    .nav-toggle {
+      display: none;
+      flex-direction: column;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+    }
+
+    .nav-toggle span {
+      width: 25px;
+      height: 3px;
+      background-color: var(--black);
+      margin: 2px 0;
+      transition: all 0.3s;
+    }
+
+    /* Dropdown Menu */
+    .has-dropdown {
+      position: relative;
+    }
+
+    .has-dropdown:hover .dropdown-menu {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .dropdown-menu {
+      position: absolute;
+      background-color: var(--white);
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      border-radius: 4px;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(10px);
+      transition: all 0.3s;
+      z-index: 100;
+    }
+
+    /* Services Dropdown */
+    .services-dropdown {
+      left: 50%;
+      transform: translateX(-50%) translateY(10px);
+      width: 800px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      padding: 25px;
+    }
+
+    .services-dropdown .dropdown-col {
+      padding: 0 15px;
+    }
+
+    .services-dropdown h4 {
+      font-size: 16px;
+      margin-bottom: 15px;
+      color: var(--dark-blue);
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--light-gray);
+    }
+
+    .services-dropdown ul {
+      list-style: none;
+    }
+
+    .services-dropdown ul li {
+      margin-bottom: 10px;
+    }
+
+    .services-dropdown a {
+      display: flex;
+      align-items: center;
+      padding: 8px 0;
+      color: var(--medium-gray);
+      font-size: 14px;
+      transition: all 0.3s;
+    }
+
+    .services-dropdown a:hover {
+      color: var(--dark-blue);
+      transform: translateX(5px);
+    }
+
+    .services-dropdown a i {
+      margin-right: 10px;
+      color: var(--dark-blue);
+    }
+
+    /* Hero Slider */
+    .hero-slider {
+      position: relative;
+      height: 80vh;
+      min-height: 600px;
+      overflow: hidden;
+    }
+
+    .slide {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      transition: opacity 1s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-size: cover;
+      background-position: center;
+    }
+
+    .slide.active {
+      opacity: 1;
+    }
+
+    .slide-1 {
+      background: linear-gradient(to right, rgba(26, 26, 26, 0.85) 0%, rgba(26, 26, 26, 0.7) 100%), url('https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');
+    }
+
+    .slide-2 {
+      background: linear-gradient(to right, rgba(26, 26, 26, 0.85) 0%, rgba(26, 26, 26, 0.7) 100%), url('https://images.unsplash.com/photo-1554224155-6726b3ff858f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');
+    }
+
+    .slide-3 {
+      background: linear-gradient(to right, rgba(26, 26, 26, 0.85) 0%, rgba(26, 26, 26, 0.7) 100%), url('https://images.unsplash.com/photo-1450101499163-c8848c66ca85?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');
+    }
+
+    .slide-content {
+      text-align: center;
+      color: var(--white);
+      max-width: 800px;
+      padding: 0 20px;
+    }
+
+    .slide-content h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 3.5rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+      line-height: 1.2;
+    }
+
+    .slide-content p {
+      font-size: 1.2rem;
+      margin-bottom: 25px;
+      color: var(--cream);
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background-color: var(--gold);
+      color: var(--black);
+      padding: 8px 15px;
+      border-radius: 4px;
+      font-weight: 600;
+      margin-bottom: 15px;
+      font-size: 14px;
+    }
+
+    .slide-content button {
+      padding: 12px 30px;
+      background-color: var(--dark-blue);
+      color: var(--white);
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s;
+    }
+
+    .slide-content button:hover {
+      background-color: var(--gold);
+      color: var(--black);
+    }
+
+    /* Stats Section */
+    .stats {
+      background-color: var(--light-gray);
+      padding: 50px 0;
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      text-align: center;
+    }
+
+    .stat {
+      flex: 1 1 200px;
+      margin: 15px;
+    }
+
+    .stat h3 {
+      font-size: 2rem;
+      color: var(--dark-blue);
+      margin-bottom: 10px;
+    }
+
+    .stat p {
+      font-size: 16px;
+      color: var(--medium-gray);
+    }
+
+    /* Modal */
+    .modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0,0,0,0.6);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s;
+      z-index: 9999;
+    }
+
+    .modal.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-content {
+      background-color: var(--white);
+      padding: 30px;
+      max-width: 600px;
+      width: 90%;
+      border-radius: 6px;
+      position: relative;
+      text-align: left;
+      max-height: 80vh;
+      overflow-y: auto;
+    }
+
+    .close-modal {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      font-size: 24px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--dark-blue);
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .services-dropdown {
+        width: 100%;
+        grid-template-columns: 1fr;
+        left: 0;
+        transform: translateY(10px);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav {
+        flex-direction: column;
+        width: 100%;
+        display: none;
+      }
+
+      .nav.active {
+        display: flex;
+      }
+
+      .nav-toggle {
+        display: flex;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Topbar -->
+  <div class="topbar">
+    <div class="container">
+      <div class="topbar-contact">
+        <a href="mailto:contact@ngamadia.com"><i class="fa-solid fa-envelope"></i> contact@ngamadia.com</a>
+        <a href="tel:+919898989898"><i class="fa-solid fa-phone"></i> +91 9898989898</a>
+      </div>
+      <div class="topbar-social">
+        <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+        <a href="#"><i class="fa-brands fa-twitter"></i></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header>
+    <div class="container">
+      <div class="header-inner">
+        <a href="index.html" class="brand">
+          <div class="brand-logo">NG</div>
+          <div class="brand-text">
+            <div class="brand-name">N. Gamadia & Co.</div>
+            <div class="brand-tagline">CHARTERED ACCOUNTANTS</div>
+          </div>
+        </a>
+        <button class="nav-toggle" id="navToggle">
+          <span></span><span></span><span></span>
+        </button>
+        <ul class="nav" id="nav">
+          <li><a href="index.html">Home</a></li>
+
+          <!-- About Dropdown -->
+          <li class="has-dropdown">
+            <a href="#" class="menu-item">About <i class="fas fa-caret-down"></i></a>
+            <ul class="dropdown-menu">
+              <li><a href="About.N.Gamadia & Co.html">About N.Gamadia & Co</a></li>
+              <li><a href="why-ngc.html">Why NGC</a></li>
+              <li><a href="management.html">Management</a></li>
+              <li><a href="team.html">Our Team</a></li>
+            </ul>
+          </li>
+
+          <!-- Services Dropdown -->
+          <li class="has-dropdown">
+            <a href="service.html">Services <i class="fas fa-caret-down"></i></a>
+            <div class="dropdown-menu services-dropdown">
+              <div class="dropdown-col">
+                <h4>Services</h4>
+                <ul>
+                  <li><a href="audit-assurance.html"><i class="fas fa-chart-pie"></i> Audit & Assurance</a></li>
+                  <li><a href="Taxation.html"><i class="fas fa-sync-alt"></i> Taxation</a></li>
+                  <li><a href="accounting-advisory.html"><i class="fas fa-calculator"></i> Accounting Advisory Services</a></li>
+                  <li><a href="finance-transaction.html"><i class="fas fa-hand-holding-usd"></i> Finance & Transaction Advisory Services</a></li>
+                </ul>
+              </div>
+              <div class="dropdown-col">
+                <h4>More Services</h4>
+                <ul>
+                  <li><a href="FEMA and RBI Regulations.html"><i class="fas fa-balance-scale"></i> FEMA & RBI Regulations</a></li>
+                  <li><a href="gst-services.html"><i class="fas fa-file-invoice-dollar"></i> GST Services</a></li>
+                  <li><a href="other _services.html"><i class="fas fa-cogs"></i> Other Services</a></li>
+                </ul>
+              </div>
+            </div>
+          </li>
+
+          <li><a href="team.html">Team</a></li>
+          <li><a href="clients.html">Clients</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Slider -->
+  <section class="hero-slider">
+    <div class="slide slide-1 active">
+      <div class="slide-content">
+        <span class="hero-tag">Trusted Advisors</span>
+        <h2>Expert Audit & Assurance</h2>
+        <p>Providing high-quality audit and assurance services for your business growth.</p>
+        <button class="hero-learn-more">Learn More</button>
+      </div>
+    </div>
+    <div class="slide slide-2">
+      <div class="slide-content">
+        <span class="hero-tag">Reliable Guidance</span>
+        <h2>Professional Tax Services</h2>
+        <p>Comprehensive tax solutions to ensure compliance and financial efficiency.</p>
+        <button class="hero-learn-more">Learn More</button>
+      </div>
+    </div>
+    <div class="slide slide-3">
+      <div class="slide-content">
+        <span class="hero-tag">Strategic Advisory</span>
+        <h2>Startup Financial Advisory</h2>
+        <p>Helping startups manage finances, raise funds, and optimize growth strategies.</p>
+        <button class="hero-learn-more">Learn More</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats Section -->
+  <section class="stats">
+    <div class="stat">
+      <h3 class="counter" data-target="50">0</h3>
+      <p>Years of Experience</p>
+    </div>
+    <div class="stat">
+      <h3 class="counter" data-target="500">0</h3>
+      <p>Clients Served</p>
+    </div>
+    <div class="stat">
+      <h3 class="counter" data-target="1200">0</h3>
+      <p>Projects Completed</p>
+    </div>
+  </section>
+
+  <!-- Modal -->
+  <div class="modal" id="modal">
+    <div class="modal-content">
+      <button class="close-modal">&times;</button>
+      <h2 id="modal-title"></h2>
+      <p id="modal-content-text"></p>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script>
+    // Mobile nav toggle
+    const navToggle = document.getElementById('navToggle');
+    const nav = document.getElementById('nav');
+    navToggle.addEventListener('click', () => nav.classList.toggle('active'));
+
+    // Hero Slider
+    const slides = document.querySelectorAll('.slide');
+    let currentSlide = 0;
+    function showSlide(index) {
+      slides.forEach(slide => slide.classList.remove('active'));
+      slides[index].classList.add('active');
+    }
+    setInterval(() => {
+      currentSlide = (currentSlide + 1) % slides.length;
+      showSlide(currentSlide);
+    }, 5000);
+
+    // Stats Counter
+    const counters = document.querySelectorAll('.counter');
+    counters.forEach(counter => {
+      const updateCounter = () => {
+        const target = +counter.getAttribute('data-target');
+        const count = +counter.innerText;
+        const increment = Math.ceil(target / 200);
+        if(count < target){
+          counter.innerText = count + increment;
+          setTimeout(updateCounter, 20);
+        } else {
+          counter.innerText = target;
+        }
+      };
+      updateCounter();
+    });
+
+    // Modal
+    const modal = document.getElementById('modal');
+    const modalTitle = document.getElementById('modal-title');
+    const modalContentText = document.getElementById('modal-content-text');
+    const closeModalButtons = document.querySelectorAll('.close-modal');
+    const serviceLinks = document.querySelectorAll('[data-service]');
+    const heroLearnMoreButtons = document.querySelectorAll('.hero-learn-more');
+
+    const serviceContent = {
+      audit: {
+        title: 'Audit & Assurance',
+        content: 'We provide statutory, internal, and other audit services ensuring your business meets compliance standards and financial transparency.'
+      },
+      tax: {
+        title: 'Taxation Services',
+        content: 'Our professional tax team helps with Income Tax, GST, and other compliance services to optimize your tax efficiency.'
+      }
+    };
+
+    function openModal(service) {
+      modalTitle.innerText = serviceContent[service].title;
+      modalContentText.innerText = serviceContent[service].content;
+      modal.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      modal.classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    serviceLinks.forEach(link => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        const service = link.getAttribute('data-service');
+        openModal(service);
+      });
+    });
+
+    heroLearnMoreButtons.forEach((button, index) => {
+      button.addEventListener('click', () => {
+        let serviceKey;
+        if(index === 0) serviceKey = 'audit';
+        else if(index === 1) serviceKey = 'tax';
+        else serviceKey = 'audit';
+        openModal(serviceKey);
+      });
+    });
+
+    closeModalButtons.forEach(btn => btn.addEventListener('click', closeModal));
+    modal.addEventListener('click', e => { if(e.target === modal) closeModal(); });
+  </script>
+</body>
+</html>
